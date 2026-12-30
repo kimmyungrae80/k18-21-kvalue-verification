@@ -1,7 +1,7 @@
 # K값은 무엇을 재는가 — 18~21대 대선 투표지분류기 미분류 패턴, 원본 대조 검증
 
 **18–21대 대선 데이터 분석 컴피티션 응모작** · 주제: 투표지분류기 운영과 K값 분석 (선거 간 비교 포함) · 대상 선거: 18·19·20·21대
-작성: 김명래 (개인 참가) · 기준일: 2026-12-30 (KST)
+작성: 김명래 (개인 참가) · 기준일: 2026-12-31 (KST)
 
 > 이 저장소는 공식 발표 수치만 다룹니다. 후보·정당·정책에 대한 추천이나 평가는 담지 않습니다.
 > 후보·정당 이름은 선관위 원자료 표기를 그대로 씁니다. 모든 해석은 "무엇이 관찰되는가"에 그치고, 원인을 단정하지 않습니다.
@@ -21,7 +21,7 @@
 | K Mantel–Haenszel [95% 부트스트랩] | 1.435 [1.400–1.468] | 0.605 [0.596–0.614] | 1.291 [1.256–1.330] | 0.777 [0.762–0.793] |
 | K>1인 구시군 비율 | 99.2% | 0.8% | 89.9% | 7.9% |
 
-K = (미분류표 A ÷ 미분류표 B) ÷ (분류표 A ÷ 분류표 B). 기준 후보를 바꾸면 K는 역수가 됩니다.
+K = (미분류표 A ÷ 미분류표 B) ÷ (분류표 A ÷ 분류표 B). 대회 안내의 정의(당선자 ÷ 경쟁자)와 같고, A는 당선자입니다. 기준 후보를 바꾸면 K는 역수가 됩니다.
 ¹ 20대는 저장소 파일이 공식 결과와 일치하는 129개 구시군만 사용 (§4.3). 전체 행 사용 시 MH K 1.263.
 ² 21대의 '미분류'는 개표상황표의 **재확인대상 투표지수**(분류기가 후보별로 분류하지 못한 표, 원본 8장으로 확인 §4.4).
 
@@ -33,25 +33,25 @@ K = (미분류표 A ÷ 미분류표 B) ÷ (분류표 A ÷ 분류표 B). 기준 �
 19대와 21대의 다른 후보까지 보면 미분류율은 후보마다 다르게 분포합니다.
 - 19대: 홍준표 5.07%, 안철수 3.94%, 문재인 3.22%, 유승민 2.96%, 심상정 2.39%
 - 21대: 김문수 2.61%, 이재명 2.13%, 이준석 2.07%, 권영국 1.97%
-- 득표가 적은 후보들은 미분류율이 크게 높습니다: 18대 기타 후보 합 11.4%, 19대 기타 7.9%, 21대 송진호 6.8%
+- 득표가 매우 적은 후보군은 미분류율이 크게 높았습니다(18대 기타 후보 합 11.4%, 19대 기타 7.9%, 21대 송진호 6.8%). 다만 21대 권영국(1.97%)처럼 득표가 적어도 낮은 경우가 있어, 득표 규모만으로 정리되지는 않습니다.
 
 (`output/candidate_rates.json`)
 
 ### 관찰 2 — "K값 1.5"인가 1.39인가: 집계 방법이 숫자를 바꾼다
 같은 18대 파일에서 전국 합산 K는 1.394, 구시군 K 중앙값은 1.467, 층화 공통 오즈비(Mantel–Haenszel)는 1.435, 역분산 가중 기하평균은 1.429입니다.
-전국 합산이 구시군별 값보다 작은 이유는 구시군마다 미분류율과 두 후보의 득표 구성이 다르기 때문입니다. 서로 다른 구를 한데 합치면 그 차이가 섞이는 집계 효과입니다. 그래서 K를 인용할 때는 **집계 방법을 함께 밝혀야** 합니다(`figures/fig1_K_by_method.png`).
+전국 합산이 구시군 단위 추정보다 작은 것은 집계 효과로 보입니다. 구시군마다 미분류율과 두 후보의 득표 구성이 다른데, 이를 한데 합치면 그 차이가 섞입니다. 그래서 K를 인용할 때는 **집계 방법을 함께 밝혀야** 합니다(`figures/fig1_K_by_method.png`).
 
 ### 관찰 3 — 고령 투표자 비중과 미분류율 (18대)
 60대 이상 투표자 비중이 큰 구일수록 **두 후보 모두** 미분류율이 높았습니다(스피어만 ρ: 전체 0.76, 박근혜 0.73, 문재인 0.67).
 5분위별로 보면 전체 미분류율은 3.0%(최하위 분위)에서 6.7%(최상위 분위)로 올라갑니다. 반면 K는 1.35 → 1.46 → 1.40 → 1.37 → 1.17로 비교적 좁은 범위에 머물고, log K와 고령 비중의 상관은 ρ=0.03입니다.
-즉 **구 단위 연령 구성은 미분류율의 수준과 강하게 연관되지만, 두 후보 간 차이(K)를 설명하지는 못합니다.** 이것은 구시군 단위의 생태학적 상관이라 개인 수준의 결론으로 옮길 수 없습니다(`figures/fig3_age_quintile.png`).
+즉 **구 단위 연령 구성은 미분류율의 수준과 강하게 연관되지만, 비율로 본 두 후보 간 차이(K)의 구시군 간 변동은 거의 설명하지 못합니다.** 뉴스타파는 두 후보 미분류율의 차이(%p)가 지지 성향과 연령 구성으로 상당 부분 설명된다고 보고한 바 있는데, 그것은 비율(K)이 아니라 차이(%p)를 대상으로 한 분석입니다. 이것은 구시군 단위의 생태학적 상관이라 개인 수준의 결론으로 옮길 수 없습니다(`figures/fig3_age_quintile.png`).
 
 ![18대 연령 5분위](figures/fig3_age_quintile.png)
 
 ### 관찰 4 — 21대: 투표 구분·판독 방식별
 - 투표 구분별 합산 K: 관내사전 0.733, 선거일 0.783, 관외사전 0.880, 재외 1.009(n=25)
 - 전체 재확인율: 관외사전 3.48%로 가장 높음
-- 원본 판독 방식별 재확인율: 기계 판독('자동') 투표구 2.24%, 사람 판독('수동') 527곳 3.36%. 다만 수동 판독 표본은 무작위 표본이 아닙니다.
+- 21대 파일의 '판독방식' 표기별 재확인율: '자동' 17,522곳 2.24%, '수동' 527곳 3.36%. '수동' 행은 무작위로 정해진 것이 아니므로 차이의 원인은 판단하지 않습니다.
 
 (`figures/fig4_21_by_type.png`)
 
@@ -81,7 +81,7 @@ K = (미분류표 A ÷ 미분류표 B) ÷ (분류표 A ÷ 분류표 B). 기준 �
 - **불확실성**: MH K에 구시군 단위 부트스트랩(2,000회, 시드 20261230)을 적용했습니다. 표집 변동만 반영하며 원인 추론과는 무관합니다.
 - **미분류율** = 미분류 ÷ (분류 + 미분류). 수개표분은 분모에서 제외했습니다.
 - **연령**: 18대 파일의 '60대이상'(투표자 중 60대 이상 점유율, 뉴스타파 원자료와 일치)을 사용했습니다. 스피어만 상관과 5분위 집계로 봤습니다.
-- **21대**: '제외:*' 구분 763행(수작업 개표, 잘못 투입, 거소·선상, 재외 일부 등)은 원자료 표시를 따라 제외했습니다.
+- **21대**: 원자료가 '제외:*'로 표시한 763행은 제외했습니다(거소·선상 252, 잘못투입 252, 재외 226, 관외사전 15, 선거일 14, 관내사전 4).
 
 ---
 
@@ -113,10 +113,11 @@ K = (미분류표 A ÷ 미분류표 B) ÷ (분류표 A ÷ 분류표 B). 기준 �
   - 차이가 1천 표 미만인 셀 148개 중 105개가 ±1~9, ±10~90, ±100~900 꼴입니다. 한 자리 전사 오류와 비슷한 형태입니다.
   - 청주시흥덕구(+61,744/+56,333), 포항시남구(−52,380/−20,006) 같은 큰 차이는 행정구역 변경(2012년 표기 사용: 청원군, 여주군, 충남 세종시)이나 행 누락으로 보입니다. 다만 원본으로 확인하지는 않았습니다.
   - 그래서 20대 K는 **일치하는 129곳만으로 계산**했고, 전체 사용 결과는 민감도로만 제시했습니다.
-- 이 스크립트는 셸에서 아카이브 접근이 막혀 있어, 같은 파일(SHA-256 앞 16자리 `0eaf78dc8d26baf9`)을 브라우저 안의 Pyodide 0.26.4 / pandas 2.2.0으로 실행했습니다. 인터넷이 되는 환경에서는 `python scripts/verify_official.py <corrected_data>`로 그대로 재현됩니다.
+  - **컬럼 의미 확인** (`scripts/verify_20_semantics.py`, `output/verify_20_semantics.json`): k20 아카이브의 쪽별 개표상황표 판독값(`results/digitization.csv`)을 구시군별로 합산해 비교했습니다. 판독 성공 쪽이 95% 이상이고 이름이 겹치지 않는 7개 구시군에서 판독합 ÷ 파일값의 중앙값은 Y1·L1·Y2·L2 모두 1.000입니다(진도군은 4개 값 모두 정확히 일치). 따라서 Y1·L1은 분류표, Y2·L2는 재확인대상(미분류)으로 판단했습니다. 판독값은 기계 판독이라 의미 확인용이며, 정확한 대조 기준으로 쓰지 않았습니다.
+- 대조 스크립트 3종은 작업 환경의 셸에서 아카이브 접근이 막혀 있어, 저장소에 있는 것과 같은 파일을 브라우저 안의 Pyodide 0.26.4 / pandas 2.2.0으로 실행했습니다(SHA-256 앞 16자리: `verify_official.py` `0eaf78dc8d26baf9`, `verify_newstapa.py` `906045a6e992866c`, `verify_20_semantics.py` `cd58d69768f64932`). 인터넷이 되는 환경에서는 §6의 명령으로 그대로 재현됩니다.
 
 ### 4.4 원본 개표상황표 이미지 표본 대조 (21대) — `output/scan_check_21.csv`
-- 표본: 기계 판독('자동') 투표구 17,522곳에서 시드 20261230으로 무작위 8곳(`scripts/sample_scans.py`로 재현)
+- 표본: 21대 파일의 '판독방식'이 '자동'인 투표구 17,522곳에서 시드 20261230으로 무작위 8곳(`scripts/sample_scans.py`로 재현)
 - 각 장에서 분류 이재명·김문수, 재확인대상 이재명·김문수 4개 값, 총 32개를 원본 이미지와 대조했고 **32/32 일치**했습니다.
 - 1장(시흥시 능곡동제3투)은 재확인대상 김문수 칸에 12→13 수기 정정과 서명이 있습니다. 파일은 정정값 13입니다.
 - 표본 범위는 8장입니다. 21대 전체의 무오류를 주장하지 않습니다.
@@ -141,6 +142,7 @@ pip install pandas numpy matplotlib openpyxl
 python scripts/verify_official.py data_src/corrected_data output        # 인터넷 필요 (아카이브 CSV)
 # 뉴스타파 파일 2개를 ns/ns18.csv, ns/ns19.xlsx 로 저장 후
 python scripts/verify_newstapa.py data_src/corrected_data ns output
+python scripts/verify_20_semantics.py data_src/corrected_data                 # 인터넷 필요 (k20 digitization.csv)
 python scripts/analysis.py data_src/corrected_data                       # output/results.json 등
 python scripts/figures.py                                               # figures/*.png
 python scripts/sample_scans.py data_src/corrected_data/k21_precinct_classified_recheck.csv
@@ -153,7 +155,7 @@ python scripts/sample_scans.py data_src/corrected_data/k21_precinct_classified_r
 | `output/k21_precinct_K.csv` | 21대 투표구별 K와 원본 PDF쪽 |
 | `output/candidate_rates.json` | 모든 후보 미분류율 |
 | `output/internal_checks.csv` | 내부 정합성 검사 28개 |
-| `output/verify_*.json/csv` | 공식 결과·원자료 대조 결과 |
+| `output/verify_*.json/csv` | 공식 결과·원자료 대조, 20대 컬럼 의미 확인 결과 |
 | `output/scan_check_21.csv` | 원본 이미지 대조 기록(이미지 URL 포함) |
 
 ## 7. AI 도구 사용 고지
@@ -162,7 +164,7 @@ python scripts/sample_scans.py data_src/corrected_data/k21_precinct_classified_r
 ---
 
 ### English summary
-Using the shared competition files (commit `f69eca3`), I computed the ballot-sorter K value for the 18th–21st presidential elections with four aggregation methods and verified every input against (a) the NEC precinct-level official results (all four archives), (b) the NEC disclosure files published by Newstapa (18th, 19th), and (c) a random sample of eight 21st-election tally-sheet images (32/32 values match).
+Using the shared competition files (commit `f69eca3`), I computed the ballot-sorter K value for the 18th–21st presidential elections with four aggregation methods and checked every input file against (a) the NEC precinct-level official results (all four archives), (b) the NEC disclosure files published by Newstapa (18th, 19th), and (c) a random sample of eight 21st-election tally-sheet images (32/32 values match). For 2022 the column meaning (classified vs. re-check) was confirmed against the archive's page-level tally-sheet readings.
 
 Findings:
 - In all four elections, the candidate with the higher unclassified rate belonged to the same party lineage (Saenuri / Liberty Korea / People Power). The winner-based K is therefore above 1 in 2012 and 2022 and below 1 in 2017 and 2025: its direction does not track who won.
