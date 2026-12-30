@@ -157,7 +157,7 @@ def estimators(df):
         "Mantel-Haenszel K": round(float(mh), 4),
         "MH K 95% 부트스트랩": [round(float(np.quantile(boots, .025)), 4), round(float(np.quantile(boots, .975)), 4)],
         "역분산가중 기하평균 K": round(iv, 4),
-        "미분류율 A(%)": round(100 * rA, 3), "미분류율 B(%)": round(100 * rB, 3),
+        "미분류율 A(%)": round(100 * rA, 4), "미분류율 B(%)": round(100 * rB, 4),
         "미분류율 비 A/B": round(rA / rB, 4),
     }
 
