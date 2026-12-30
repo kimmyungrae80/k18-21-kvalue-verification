@@ -1,0 +1,9 @@
+표본번호,시도,구시군,투표구,구분,파일 PDF쪽,원본 이미지 URL,파일 분류_이재명,원본 분류_이재명,파일 분류_김문수,원본 분류_김문수,파일 재확인_이재명,원본 재확인_이재명,파일 재확인_김문수,원본 재확인_김문수,일치,비고
+1,강원특별자치도,홍천군,내면 관내사전투표,관내사전,10,https://storage.googleapis.com/k21-tally-archive/gangwon/39167/p-10.jpg,407,407,330,330,14,14,6,6,예,
+2,경상북도,포항시남구,대이동제5투,선거일,96,https://storage.googleapis.com/k21-tally-archive/gyeongbuk/39243/p-96.jpg,451,451,1209,1209,8,8,21,21,예,
+3,경기도,시흥시,능곡동제3투,선거일,101,https://storage.googleapis.com/k21-tally-archive/gyeonggi/39137/p-101.jpg,726,726,719,719,11,11,13,13,예,원본 재확인_김문수 칸에 12를 13으로 고친 수기 정정과 서명 있음. 파일은 정정값
+4,경기도,고양시덕양구,고양동제7투,선거일,75,https://storage.googleapis.com/k21-tally-archive/gyeonggi/39131/p-075.jpg,731,731,701,701,13,13,17,17,예,
+5,경기도,고양시일산동구,백석1동제5투,선거일,83,https://storage.googleapis.com/k21-tally-archive/gyeonggi/39132/p-83.jpg,614,614,762,762,10,10,23,23,예,
+6,전북특별자치도,군산시,나운2동제5투,선거일,63,https://storage.googleapis.com/k21-tally-archive/jeonbuk/39206/p-063.jpg,1273,1273,337,337,23,23,8,8,예,
+7,서울특별시,강동구,천호제2동제4투,선거일,85,https://storage.googleapis.com/k21-tally-archive/seoul/39059/p-085.jpg,583,583,967,967,6,6,7,7,예,
+8,경기도,남양주시,금곡동제5투,선거일,114,https://storage.googleapis.com/k21-tally-archive/gyeonggi/39155/p-114.jpg,949,949,1381,1381,25,25,49,49,예,
