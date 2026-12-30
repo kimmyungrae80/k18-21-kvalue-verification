@@ -3,7 +3,7 @@
 **18–21대 대선 데이터 분석 컴피티션 응모작** · 주제: 투표지분류기 운영과 K값 분석 (선거 간 비교 포함) · 대상 선거: 18·19·20·21대
 작성: 김명래 (개인 참가) · 기준일: 2026-12-31 (KST)
 
-> 🎬 발표 영상(2분 26초, 자막형): [`video/presentation.mp4`](video/presentation.mp4)
+> 🎬 발표 영상(2분 41초, 한국어 내레이션): [`video/presentation.mp4`](video/presentation.mp4) · 대본: [`video/narration_script.txt`](video/narration_script.txt) (음성: ElevenLabs 합성)
 >
 > 이 저장소는 공식 발표 수치만 다룹니다. 후보·정당·정책에 대한 추천이나 평가는 담지 않습니다.
 > 후보·정당 이름은 선관위 원자료 표기를 그대로 씁니다. 모든 해석은 "무엇이 관찰되는가"에 그치고, 원인을 단정하지 않습니다.
